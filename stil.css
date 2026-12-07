@@ -80,6 +80,23 @@ h2{font-weight:800;font-size:clamp(32px,5.4vw,52px);line-height:1.02;letter-spac
 .folge .nr{display:block;margin:14px 0 6px;font:700 11px/1.2 "Montserrat",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--acc)}
 .folge .titel{display:block;font-weight:700;font-size:16px;line-height:1.3}
 .folge .kurz{display:block;margin-top:6px;font-size:14px;line-height:1.45;color:var(--muted)}
+/* Der Song zur Serie (Swen 08.12.2026): breite Karte am Kopf des Abschnitts, Bild quer, Text daneben */
+.song{display:grid;gap:18px;margin:34px 0 0;padding-bottom:28px;border-bottom:1px solid var(--hair)}
+@media (min-width:760px){.song{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:center;padding-bottom:36px}}
+.song-film{display:block;text-decoration:none}
+.song .rahmen{position:relative;display:block;border-radius:16px;overflow:hidden;border:1px solid var(--hair);background:#000;transition:border-color .15s ease,transform .15s ease}
+.song-film:hover .rahmen{border-color:var(--acc);transform:translateY(-2px)}
+.song img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.song-text{min-width:0;max-width:46ch}
+.song .nr{display:block;margin:0 0 10px;font:700 11px/1.2 "Montserrat",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--acc)}
+.song .titel{margin:0 0 12px;font-weight:800;font-size:clamp(24px,3.2vw,34px);line-height:1.1;letter-spacing:-.02em}
+.song .titel a{color:inherit;text-decoration:none}
+.song .titel a:hover{color:var(--acc-l)}
+.song .kurz{margin:0 0 14px;font-size:16px;line-height:1.5}
+.song-meta{margin:0;font-size:14px;color:var(--muted)}
+.song-meta a{color:var(--acc-l);text-underline-offset:4px}
+.song .klon{margin-top:14px;font-size:13px}
+.song+.folgen{margin-top:36px}
 .kanaele{display:flex;flex-wrap:wrap;gap:10px;font-weight:600;font-size:15px}
 .kanaele a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:8px 17px 8px 14px;border:1px solid var(--hair);border-radius:999px;text-decoration:none;color:var(--text);transition:border-color .15s ease}
 .kanaele a:hover{border-color:var(--acc)}
@@ -166,6 +183,7 @@ dialog.spieler{padding:0;border:0;background:transparent;max-width:none;max-heig
 dialog.spieler[open]{display:grid}
 dialog.spieler::backdrop{background:rgba(5,5,8,.9)}
 dialog.spieler video{display:block;height:min(86vh,calc((100vw - 32px) * 16 / 9));width:auto;aspect-ratio:9/16;max-width:calc(100vw - 32px);border-radius:16px;background:#000}
+dialog.spieler.quer video{aspect-ratio:16/9;height:auto;width:min(calc(100vw - 32px),calc(86vh * 16 / 9))}
 dialog.spieler .zu{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;border:1px solid var(--hair);background:rgba(18,18,24,.9);color:var(--text);font:600 26px/1 "Montserrat",sans-serif;cursor:pointer}
 
 /* Rechtstexte */
@@ -212,3 +230,19 @@ button.knopf{background:transparent;font-family:inherit;cursor:pointer}
 .ep-weiter a{text-decoration:none}
 .ep-weiter a:hover{text-decoration:underline}
 .claim{margin:-8px 0 18px;font-weight:700;font-size:clamp(18px,2.2vw,22px);line-height:1.35;color:var(--acc-l);max-width:40ch}
+/* Folgenseite quer (Song, 08.12.2026): Film über die ganze Breite, darunter englischer Text und deutsche Lesefassung nebeneinander */
+.episode.quer .ep-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+.episode.quer .ep-film{position:static;width:100%;max-width:960px}
+.episode.quer .ep-film video{aspect-ratio:16/9}
+.episode.quer .ep-text{max-width:none}
+.lied-hinweis{max-width:62ch;font-size:15px}
+.lied{margin:26px 0 30px;border-top:1px solid var(--hair)}
+.lied-teil{display:grid;gap:20px;padding:22px 0;border-bottom:1px solid var(--hair)}
+@media (min-width:760px){.lied-teil{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}}
+.lied h3{margin:0 0 10px;font:700 11px/1.2 "Montserrat",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--acc)}
+.lied .de h3{color:var(--muted)}
+.lied p{margin:0 0 12px;line-height:1.6}
+.lied p:last-child{margin-bottom:0}
+.lied .de{color:var(--muted)}
+.stimme.agent{color:var(--acc-l)}
+.stimme .wer{display:inline-block;min-width:1.3em;font-weight:700;font-size:.8em;letter-spacing:.06em}
